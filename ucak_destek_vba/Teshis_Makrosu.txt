@@ -1,0 +1,80 @@
+'==============================================================================
+'  TESHIS MAKROSU - mevcut modulun EN ALTINA yapistir, Alt+F8 > Teshis > Calistir
+'  Cikan mesaj kutusunun ekran goruntusunu gonder.
+'==============================================================================
+Public Sub Teshis()
+    Dim sh As Worksheet, ws As Worksheet, s As Shape, g As Shape
+    Dim t As String, i As Long, found As Boolean, nm As String
+
+    t = "Hesaplama modu: "
+    Select Case Application.Calculation
+        Case xlCalculationAutomatic: t = t & "OTOMATIK"
+        Case xlCalculationManual: t = t & "EL ILE (sorun!)"
+        Case Else: t = t & "YARI OTOMATIK"
+    End Select
+    t = t & vbLf & "Olaylar (EnableEvents): " & Application.EnableEvents & vbLf
+
+    For Each sh In ThisWorkbook.Worksheets
+        For Each s In sh.Shapes
+            If InStr(1, LCase$(s.Name), "support") > 0 Then Set ws = sh: Exit For
+            If s.Type = msoGroup Then
+                For Each g In s.GroupItems
+                    If InStr(1, LCase$(g.Name), "support") > 0 Then Set ws = sh: Exit For
+                Next g
+            End If
+            If Not ws Is Nothing Then Exit For
+        Next s
+        If Not ws Is Nothing Then Exit For
+    Next sh
+
+    If ws Is Nothing Then
+        t = t & vbLf & "HICBIR SAYFADA adinda 'Support' gecen sekil YOK!" & vbLf & _
+            "Ikonlara Ad Kutusu'ndan Support1..Support9 adini ver."
+        MsgBox t, vbExclamation, "Teshis": Exit Sub
+    End If
+
+    t = t & "Sayfa: " & ws.Name & vbLf
+    t = t & "C30 = " & ws.Range("C30").Text & "   D9 = " & ws.Range("D9").Text & vbLf
+    t = t & "Ortalama mesafe = " & Format(Application.Average(ws.Range("D33:D41")), "0.000") & _
+            "   Sayisal mesafe adedi = " & Application.Count(ws.Range("D33:D41")) & vbLf & vbLf
+
+    For i = 1 To 9
+        t = t & "Support" & i & ": x=" & ws.Range("D33:D41").Cells(i).Text & _
+                "  kap=" & ws.Range("E33:E41").Cells(i).Text & _
+                "  yuk=" & ws.Range("F33:F41").Cells(i).Text & "  sekil="
+        found = False
+        For Each s In ws.Shapes
+            If LCase$(Replace(s.Name, " ", "")) = "support" & i Then
+                t = t & "VAR (" & TipAdi(s.Type) & ")": found = True: Exit For
+            End If
+            If s.Type = msoGroup Then
+                For Each g In s.GroupItems
+                    If LCase$(Replace(g.Name, " ", "")) = "support" & i Then
+                        t = t & "VAR, grup icinde (" & TipAdi(g.Type) & ")": found = True: Exit For
+                    End If
+                Next g
+                If found Then Exit For
+            End If
+        Next s
+        If Not found Then t = t & "YOK"
+        t = t & vbLf
+    Next i
+
+    t = t & vbLf & "Sayfadaki sekil adlari: "
+    For Each s In ws.Shapes
+        t = t & s.Name & " | "
+    Next s
+
+    MsgBox t, vbInformation, "Teshis"
+End Sub
+
+Private Function TipAdi(ByVal ty As Long) As String
+    Select Case ty
+        Case msoPicture: TipAdi = "RESIM - boya gorunmez!"
+        Case msoAutoShape: TipAdi = "sekil - boyanabilir"
+        Case msoGroup: TipAdi = "grup"
+        Case msoFreeform: TipAdi = "serbest sekil - boyanabilir"
+        Case msoTextBox: TipAdi = "metin kutusu"
+        Case Else: TipAdi = "tip " & ty
+    End Select
+End Function
