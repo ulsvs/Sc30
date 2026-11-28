@@ -1,0 +1,27 @@
+' KURULUM: Tablonun ve sekillerin oldugu sayfanin sekmesine SAG TIK > Kod Goruntule
+'          acilan pencereye bu kodu yapistir. Dosyayi .xlsm kaydet.
+
+Private Sub Worksheet_Calculate()
+    Renklendir
+End Sub
+
+Private Sub Worksheet_Change(ByVal Target As Range)
+    Renklendir
+End Sub
+
+Private Sub Renklendir()
+    Dim i As Long, oran As Double, renk As Long
+    On Error Resume Next
+    For i = 1 To 9
+        oran = 0
+        If Range("E" & (32 + i)).Value <> 0 Then oran = Range("F" & (32 + i)).Value / Range("E" & (32 + i)).Value
+        If oran < 0.8 Then
+            renk = RGB(0, 176, 80)      ' yesil
+        ElseIf oran < 1 Then
+            renk = RGB(255, 153, 0)     ' turuncu
+        Else
+            renk = RGB(255, 0, 0)       ' kirmizi
+        End If
+        Me.Shapes("Support" & i).Fill.ForeColor.RGB = renk
+    Next i
+End Sub
