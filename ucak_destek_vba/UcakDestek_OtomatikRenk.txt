@@ -1,0 +1,260 @@
+'==============================================================================
+'  UCAK DESTEK RENKLENDIRME - OTOMATIK SURUM
+'  Agirlik (D30), CG veya herhangi bir deger degisince renkler KENDILIGINDEN
+'  guncellenir. Makroyu elle calistirmana gerek yok.
+'
+'  Okunan hucreler:  E33:E41 = kapasite,  F33:F41 = yuk (senin formulun)
+'  Boyanan sekiller: Support1 ... Support9  (+ F33:F41 hucreleri)
+'
+'  Kullanim = Yuk / Kapasite
+'     <= %80             YESIL
+'     %80 - %100         TURUNCU
+'     > %100 veya yuk<0  KIRMIZI
+'     kapasite bos/0     GRI
+'
+'  Ikon RESIM (png/jpg) ise: cercevesi + parlama (glow) efekti renklenir.
+'  Ikon SEKIL ise: ici renklenir. Gruplanmis ikonlar da desteklenir.
+'  Bulunamayan sekil adlari Excel'in en altindaki durum cubugunda yazar.
+'==============================================================================
+'  KURULUM (ONEMLI - SIRAYLA YAP)
+'  1) Alt+F11 ile VBA editorunu ac.
+'  2) Soldaki listede ESKI "Module1" varsa: sag tik > Remove Module1 > No.
+'     (Eski kod kalirsa "Ambiguous name" hatasi verir.)
+'  3) Insert > Module  -> asagidaki "BOLUM 1" kodunu yapistir.
+'  4) Soldaki listede "ThisWorkbook" (Bu_Calisma_Kitabi) uzerine CIFT TIKLA,
+'     icindeki eski kodu sil, "BOLUM 2" kodunu yapistir.
+'     !! BOLUM 2 normal Module'e yapistirilirsa otomatik guncelleme CALISMAZ !!
+'  5) Dosyayi "Excel Makro Icerebilen Calisma Kitabi (*.xlsm)" olarak kaydet,
+'     kapat, tekrar ac, sari cubukta "Icerigi Etkinlestir"e bas.
+'  Bundan sonra D30'u degistirdiginde renkler kendiliginden degisir.
+'==============================================================================
+
+
+'##############################################################################
+'#####################  BOLUM 1  -  Insert > Module  ##########################
+'##############################################################################
+Option Explicit
+
+Private Const N_SUP As Long = 9
+Private Const SHAPE_PREFIX As String = "Support"
+Private Const ADR_CAP As String = "E33:E41"
+Private Const ADR_LOAD As String = "F33:F41"
+Private Const WARN_RATIO As Double = 0.8
+Private Const MAX_RATIO As Double = 1#
+
+Private mBusy As Boolean
+
+' Renkleri guncelle (olaylar tarafindan otomatik cagrilir)
+Public Sub UpdateSupports()
+    Dim ws As Worksheet, shp As Shape
+    Dim i As Long, ld As Double, cap As Double, ratio As Double, clr As Long
+    Dim missing As String
+
+    If mBusy Then Exit Sub
+    mBusy = True
+    On Error GoTo Done
+
+    Set ws = TableSheet()
+    If ws Is Nothing Then GoTo Done
+
+    For i = 1 To N_SUP
+        ld = NumVal(ws.Range(ADR_LOAD).Cells(i).Value)
+        cap = NumVal(ws.Range(ADR_CAP).Cells(i).Value)
+        If cap > 0 Then ratio = ld / cap Else ratio = 0
+
+        If cap <= 0 Then
+            clr = RGB(166, 166, 166)
+        ElseIf ld < -0.000001 Or ratio > MAX_RATIO Then
+            clr = RGB(255, 0, 0)
+        ElseIf ratio > WARN_RATIO Then
+            clr = RGB(255, 153, 0)
+        Else
+            clr = RGB(0, 176, 80)
+        End If
+
+        ws.Range(ADR_LOAD).Cells(i).Interior.Color = clr
+
+        Set shp = FindShapeAll(SHAPE_PREFIX & i)
+        If shp Is Nothing Then
+            missing = missing & " " & SHAPE_PREFIX & i
+        Else
+            PaintShape shp, clr
+        End If
+    Next i
+
+    If Len(missing) > 0 Then
+        Application.StatusBar = "Destek renklendirme - bulunamayan sekiller:" & missing
+    Else
+        Application.StatusBar = False
+    End If
+
+Done:
+    mBusy = False
+End Sub
+
+' Olaylar bir sebeple kapandiysa bunu bir kez calistir (Alt+F8)
+Public Sub OlaylariAc()
+    Application.EnableEvents = True
+    Application.Calculation = xlCalculationAutomatic
+    UpdateSupports
+    MsgBox "Otomatik guncelleme acik.", vbInformation
+End Sub
+
+'------------------------------------------------------------------------------
+'  Hucre fonksiyonu (eski surumde kullandiysan calismaya devam etsin diye)
+'  =SupportLoad(D33,$D$33:$D$41,<agirlik>,<cg>)
+'------------------------------------------------------------------------------
+Public Function SupportLoad(xCell As Range, xRng As Range, ByVal W As Double, _
+                            ByVal xcg As Double) As Variant
+    Dim n As Long, i As Long, idx As Long, it As Long, cnt As Long, worst As Long
+    Dim xs() As Double, res() As Double, lifted() As Boolean
+    Dim xm As Double, s2 As Double, minV As Double
+
+    n = xRng.Cells.Count
+    ReDim xs(1 To n): ReDim res(1 To n): ReDim lifted(1 To n)
+    For i = 1 To n
+        xs(i) = NumVal(xRng.Cells(i).Value)
+        If xRng.Cells(i).Address = xCell.Address Then idx = i
+    Next i
+    If idx = 0 Then SupportLoad = CVErr(xlErrRef): Exit Function
+
+    For it = 1 To n
+        cnt = 0: xm = 0: s2 = 0
+        For i = 1 To n
+            If Not lifted(i) Then cnt = cnt + 1: xm = xm + xs(i)
+        Next i
+        If cnt = 0 Then SupportLoad = CVErr(xlErrNum): Exit Function
+        xm = xm / cnt
+        For i = 1 To n
+            If Not lifted(i) Then s2 = s2 + (xs(i) - xm) ^ 2
+        Next i
+        If s2 < 0.000000000001 Then SupportLoad = CVErr(xlErrNum): Exit Function
+
+        worst = 0: minV = 0
+        For i = 1 To n
+            If lifted(i) Then
+                res(i) = 0
+            Else
+                res(i) = W / cnt + W * (xcg - xm) * (xs(i) - xm) / s2
+                If res(i) < minV - 0.000000001 Then minV = res(i): worst = i
+            End If
+        Next i
+        If worst = 0 Then SupportLoad = res(idx): Exit Function
+        lifted(worst) = True
+    Next it
+    SupportLoad = CVErr(xlErrNum)
+End Function
+
+'------------------------------------------------------------------------------
+'  Yardimcilar
+'------------------------------------------------------------------------------
+Private Function TableSheet() As Worksheet
+    Dim sh As Worksheet, firstOk As Worksheet
+    For Each sh In ThisWorkbook.Worksheets
+        If Application.WorksheetFunction.Count(sh.Range(ADR_CAP)) > 0 And _
+           Application.WorksheetFunction.Count(sh.Range(ADR_LOAD)) > 0 Then
+            If firstOk Is Nothing Then Set firstOk = sh
+            If Not FindShapeOn(sh, SHAPE_PREFIX & "1") Is Nothing Then
+                Set TableSheet = sh: Exit Function
+            End If
+        End If
+    Next sh
+    Set TableSheet = firstOk
+End Function
+
+Private Function FindShapeAll(ByVal nm As String) As Shape
+    Dim sh As Worksheet
+    For Each sh In ThisWorkbook.Worksheets
+        Set FindShapeAll = FindShapeOn(sh, nm)
+        If Not FindShapeAll Is Nothing Then Exit Function
+    Next sh
+End Function
+
+Private Function FindShapeOn(ws As Worksheet, ByVal nm As String) As Shape
+    Dim s As Shape, g As Shape, key As String
+    key = Norm(nm)
+    For Each s In ws.Shapes
+        If Norm(s.Name) = key Then Set FindShapeOn = s: Exit Function
+        If s.Type = msoGroup Then
+            For Each g In s.GroupItems
+                If Norm(g.Name) = key Then Set FindShapeOn = g: Exit Function
+            Next g
+        End If
+    Next s
+End Function
+
+Private Sub PaintShape(shp As Shape, ByVal clr As Long)
+    Dim g As Shape
+    On Error Resume Next
+    If shp.Type = msoGroup Then
+        For Each g In shp.GroupItems
+            PaintSingle g, clr
+        Next g
+    Else
+        PaintSingle shp, clr
+    End If
+End Sub
+
+Private Sub PaintSingle(s As Shape, ByVal clr As Long)
+    On Error Resume Next
+    If s.Type = msoPicture Or s.Type = msoLinkedPicture Then
+        ' Resim: cerceve + parlama
+        s.Line.Visible = msoTrue
+        s.Line.ForeColor.RGB = clr
+        s.Line.Weight = 4
+        s.Glow.Color.RGB = clr
+        s.Glow.Radius = 12
+        s.Glow.Transparency = 0.1
+        s.Fill.Visible = msoTrue          ' seffaf PNG ise arka plan da boyanir
+        s.Fill.Solid
+        s.Fill.ForeColor.RGB = clr
+    Else
+        ' Sekil: ic dolgu
+        s.Fill.Visible = msoTrue
+        s.Fill.Solid
+        s.Fill.ForeColor.RGB = clr
+        s.Fill.Transparency = 0
+    End If
+End Sub
+
+Private Function Norm(ByVal t As String) As String
+    t = LCase$(Trim$(t))
+    t = Replace(t, " ", "")
+    t = Replace(t, "_", "")
+    t = Replace(t, "-", "")
+    Norm = t
+End Function
+
+Private Function NumVal(ByVal v As Variant) As Double
+    If IsError(v) Then
+        NumVal = 0
+    ElseIf IsEmpty(v) Then
+        NumVal = 0
+    ElseIf IsNumeric(v) Then
+        NumVal = CDbl(v)
+    Else
+        NumVal = 0
+    End If
+End Function
+
+
+'##############################################################################
+'############  BOLUM 2  -  ThisWorkbook'a CIFT TIKLAYIP yapistir  #############
+'##############################################################################
+Option Explicit
+
+Private Sub Workbook_Open()
+    Application.EnableEvents = True
+    Application.Calculation = xlCalculationAutomatic
+    UpdateSupports
+End Sub
+
+' D30 / CG degisince formuller yeniden hesaplanir -> renkler guncellenir
+Private Sub Workbook_SheetCalculate(ByVal Sh As Object)
+    UpdateSupports
+End Sub
+
+' Elle deger girildiginde
+Private Sub Workbook_SheetChange(ByVal Sh As Object, ByVal Target As Range)
+    UpdateSupports
+End Sub
