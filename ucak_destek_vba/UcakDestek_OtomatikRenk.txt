@@ -173,6 +173,7 @@ End Function
 Private Function FindShapeOn(ws As Worksheet, ByVal nm As String) As Shape
     Dim s As Shape, g As Shape, key As String
     key = Norm(nm)
+    ' 1. tur: sekil ADINA gore ara
     For Each s In ws.Shapes
         If Norm(s.Name) = key Then Set FindShapeOn = s: Exit Function
         If s.Type = msoGroup Then
@@ -181,7 +182,54 @@ Private Function FindShapeOn(ws As Worksheet, ByVal nm As String) As Shape
             Next g
         End If
     Next s
+    ' 2. tur: sekil ICINDE YAZAN metne gore ara (etiket/metin kutusu "Support1")
+    For Each s In ws.Shapes
+        If Norm(ShapeText(s)) = key Then Set FindShapeOn = s: Exit Function
+        If s.Type = msoGroup Then
+            For Each g In s.GroupItems
+                If Norm(ShapeText(g)) = key Then Set FindShapeOn = g: Exit Function
+            Next g
+        End If
+    Next s
 End Function
+
+Private Function ShapeText(s As Shape) As String
+    On Error Resume Next
+    ShapeText = ""
+    If s.TextFrame2.HasText Then ShapeText = s.TextFrame2.TextRange.Text
+End Function
+
+' Destekler ucak resminin ICINE cizilmisse (ayri sekil degilse) bunu bir kez
+' calistir: 9 renkli daire (Support1..Support9) olusur, her birini fareyle
+' resimdeki ilgili destegin uzerine surukle. Sonra renkler otomatik gelir.
+Public Sub IsaretleriOlustur()
+    Dim ws As Worksheet, s As Shape, i As Long
+    Set ws = ActiveSheet
+    For i = 1 To N_SUP
+        If FindShapeOn(ws, SHAPE_PREFIX & i) Is Nothing Then
+            Set s = ws.Shapes.AddShape(msoShapeOval, 20 + (i - 1) * 45, 20, 30, 30)
+            s.Name = SHAPE_PREFIX & i
+            s.TextFrame2.TextRange.Text = CStr(i)
+            s.TextFrame2.TextRange.Font.Bold = msoTrue
+            s.TextFrame2.TextRange.Font.Fill.ForeColor.RGB = RGB(255, 255, 255)
+            s.TextFrame2.TextRange.ParagraphFormat.Alignment = msoAlignCenter
+            s.TextFrame2.VerticalAnchor = msoAnchorMiddle
+            s.Line.ForeColor.RGB = RGB(0, 0, 0)
+        End If
+    Next i
+    UpdateSupports
+    MsgBox "Daireler sol ustte olustu. Her birini ilgili destegin uzerine surukle.", vbInformation
+End Sub
+
+' Sayfadaki tum sekillerin GERCEK adlarini listeler (Alt+F8 > SekilAdlari)
+Public Sub SekilAdlari()
+    Dim s As Shape, t As String
+    For Each s In ActiveSheet.Shapes
+        t = t & s.Name & "   [tip " & s.Type & "]   yazi: " & ShapeText(s) & vbLf
+    Next s
+    If Len(t) = 0 Then t = "Bu sayfada hic sekil yok (destekler resmin icine cizilmis)."
+    MsgBox t, vbInformation, "Sekil adlari - " & ActiveSheet.Name
+End Sub
 
 Private Sub PaintShape(shp As Shape, ByVal clr As Long)
     Dim g As Shape
