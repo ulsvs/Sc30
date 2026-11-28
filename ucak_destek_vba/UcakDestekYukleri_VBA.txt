@@ -1,0 +1,418 @@
+'==============================================================================
+'  UCAK DESTEK (JACK / CRADLE) YUK DAGILIMI  -  2B ANALIZ  -  VBA
+'==============================================================================
+'
+'  YAKLASIM: "Elastik mesnetler uzerinde rijit govde" (rigid body on springs)
+'  ---------------------------------------------------------------------------
+'  9 mesnet -> 2B'de statikce belirsiz (2 denge denklemi: SumFy=0, SumM=0).
+'  Ucak govdesi rijit, her mesnet k_i rijitlikli bir yay kabul edilir.
+'  Govde dz oteleme + teta donme yapar, mesnet yuku R_i = k_i*(dz + teta*(x_i - x_k))
+'  Iki denge denklemi cozulunce:
+'
+'      K   = Sum( k_i )                      (aktif mesnetler)
+'      x_k = Sum( k_i * x_i ) / K            (rijitlik merkezi)
+'      I_k = Sum( k_i * (x_i - x_k)^2 )      ("atalet" terimi)
+'
+'      R_i = k_i * [ W/K  +  W*(x_cg - x_k)*(x_i - x_k) / I_k ]
+'
+'  Kontrol:  Sum(R_i) = W   ve   Sum(R_i*x_i) = W*x_cg   (otomatik saglanir)
+'
+'  - k_i : goreceli rijitlik. Bilinmiyorsa hepsi 1 (esit rijitlik).
+'          Ornek: cradle daha yumusak ise 0.5, hidrolik jack 1.0 gibi.
+'  - Aktif: 1 = yuk tasiyor, 0 = devre disi (yedek jack, sokulmus cradle vb.)
+'  - R_i < 0 cikarsa mesnet CEKME almaz -> ucak o noktadan KALKAR (lift-off).
+'    Excel formulu (Secenek A) negatif degeri gosterir -> KIRMIZI isaretlenir.
+'    UDF (Secenek B) kalkan mesneti otomatik devreden cikarip yeniden cozer.
+'  - x_cg aktif mesnetlerin x araligi disina cikarsa: DEVRILME riski.
+'
+'  RENK KURALI (Kullanim = R / Limit):
+'      Kullanim <= %80          -> YESIL   (GUVENLI)
+'      %80 < Kullanim <= %100   -> TURUNCU (LIMITE YAKIN)
+'      Kullanim > %100 veya R<0 -> KIRMIZI (RISKLI)
+'      Aktif = 0                -> GRI     (PASIF)
+'  (Esikler asagidaki sabitlerden degistirilebilir.)
+'
+'==============================================================================
+'  ORNEK SAYFA DUZENI  (Sayfa adi: "Analiz")  - kendi duzenine gore sabitleri degistir
+'==============================================================================
+'
+'   A1: Ucak agirligi W         B1: (senin anlik W hesabin / formulun)
+'   A2: CG konumu x_cg          B2: (senin anlik CG hesabin / formulun)
+'   D1: Sum k                   E1: =SUMPRODUCT($D$5:$D$13;$E$5:$E$13)
+'   D2: x_k                     E2: =SUMPRODUCT($D$5:$D$13;$E$5:$E$13;$C$5:$C$13)/E1
+'   D3: I_k                     E3: =SUMPRODUCT($D$5:$D$13;$E$5:$E$13;($C$5:$C$13-E2)^2)
+'   A15: (durum mesaji - VBA yazar)
+'
+'   Satir 4 baslik, satir 5..13 = 9 mesnet:
+'   A: Destek adi (RESIMDEKI SEKLIN ADI ILE AYNI!)  ornek: JACK_1, YJACK_1, CRADLE_1 ...
+'   B: Tip (Jack / Yedek Jack / Cradle - bilgi amacli)
+'   C: x konumu (W ve CG ile ayni referans ve birim)
+'   D: k (goreceli rijitlik, varsayilan 1)
+'   E: Aktif (1/0)
+'   F: Limit (W ile ayni birim)
+'   G: Yuk R_i            <- FORMUL (asagida)
+'   H: Kullanim = R/Limit <- FORMUL veya VBA
+'   I: Durum              <- VBA yazar
+'
+'   G14: =SUM(G5:G13)                 -> W'ye esit olmali
+'   G15: =SUMPRODUCT(G5:G13;C5:C13)/B1 -> x_cg'ye esit olmali
+'
+'  ---- SECENEK A: Saf Excel formulu (G5'e yaz, G13'e kadar asagi cek) ----
+'   =IF($E5=0;0;$D5*$E5*($B$1/$E$1+$B$1*($B$2-$E$2)*($C5-$E$2)/$E$3))
+'   (Ingilizce ayirici: ; yerine ,   Turkce Excel: IF->EGER, SUMPRODUCT->TOPLA.CARPIM, SUM->TOPLA)
+'   Turkce:  =EGER($E5=0;0;$D5*$E5*($B$1/$E$1+$B$1*($B$2-$E$2)*($C5-$E$2)/$E$3))
+'
+'  ---- SECENEK B: Kalkma (lift-off) dahil UDF (asagidaki modulde) ----
+'   =SupportLoad(ROWS($C$5:C5);$C$5:$C$13;$D$5:$D$13;$E$5:$E$13;$B$1;$B$2)
+'   Turkce:  =SupportLoad(SATIRSAY($C$5:C5);$C$5:$C$13;$D$5:$D$13;$E$5:$E$13;$B$1;$B$2)
+'
+'  ---- Kullanim (H5): ----
+'   =IF($F5>0;$G5/$F5;0)      (hucre bicimi: yuzde)
+'
+'==============================================================================
+'  KURULUM
+'==============================================================================
+'  1) Dosyayi .xlsm (makro icerebilen) olarak kaydet.
+'  2) Alt+F11 -> Insert > Module -> asagidaki "MODUL: modDestek" kismini yapistir.
+'  3) Sol panelde "ThisWorkbook"a cift tikla -> "ThisWorkbook" kismini yapistir.
+'  4) Resimdeki her destek ikonunun adini A sutunundaki adla ayni yap:
+'     ikonu sec -> sol ustteki Ad Kutusu'na (formul cubugunun solu) adi yaz -> Enter.
+'     NOT: Ikon PNG/JPG resim ise dolgu rengi gorunmeyebilir. En iyisi ikonun
+'     uzerine bir Ekle>Sekiller (daire/dikdortgen/ucgen) koyup ona isim vermek.
+'     Gruplanmis sekillerin icindeki isimli sekiller de bulunur.
+'  5) Bir kez makroyu calistir: Alt+F8 -> UpdateSupports. Sonrasinda W, CG,
+'     Aktif, Limit vb. degistikce otomatik guncellenir.
+'
+'##############################################################################
+'############################  MODUL: modDestek  ##############################
+'##############################################################################
+Option Explicit
+
+'---------------- AYARLAR (kendi sayfana gore degistir) ----------------------
+Private Const SHEET_NAME As String = "Analiz"   ' tablonun ve resmin oldugu sayfa
+Private Const FIRST_ROW As Long = 5             ' ilk mesnet satiri
+Private Const N_SUP As Long = 9                 ' mesnet sayisi
+Private Const COL_NAME As String = "A"          ' sekil adi
+Private Const COL_X As String = "C"             ' x konumu
+Private Const COL_K As String = "D"             ' rijitlik
+Private Const COL_ACT As String = "E"           ' aktif 1/0
+Private Const COL_LIM As String = "F"           ' limit
+Private Const COL_LOAD As String = "G"          ' yuk (formul sonucu)
+Private Const COL_RATIO As String = "H"         ' kullanim orani
+Private Const COL_STAT As String = "I"          ' durum metni
+Private Const CELL_W As String = "B1"           ' ucak agirligi
+Private Const CELL_XCG As String = "B2"         ' CG konumu
+Private Const CELL_MSG As String = "A15"        ' genel durum mesaji ("" ise yazilmaz)
+
+Private Const WARN_RATIO As Double = 0.8        ' bu oranin ustu TURUNCU
+Private Const MAX_RATIO As Double = 1#          ' bu oranin ustu KIRMIZI
+
+' True  : VBA yukleri kendisi hesaplar (lift-off dahil) ve G sutununa YAZAR
+'         (G sutununda formul OLMAMALI).
+' False : G sutunundaki senin formulunun sonucunu okur, sadece boyar.
+Private Const VBA_WRITES_LOADS As Boolean = False
+
+Private Const WRITE_RATIO As Boolean = True     ' H sutununa orani VBA yazsin mi
+Private Const COLOR_CELLS As Boolean = True     ' durum hucresini de boya
+Private Const SHOW_LABEL As Boolean = False     ' sekil uzerine "Ad / Yuk / %" yaz
+
+'---------------- Renkler ----------------------------------------------------
+Private Const CLR_GREEN As Long = 5287936       ' RGB(0,176,80)
+Private Const CLR_ORANGE As Long = 39423        ' RGB(255,153,0)
+Private Const CLR_RED As Long = 255             ' RGB(255,0,0)
+Private Const CLR_GRAY As Long = 10921638       ' RGB(166,166,166)
+
+Private mBusy As Boolean
+
+'==============================================================================
+'  ANA RUTIN: yukleri al/hesapla, oranlari bul, ikonlari boya
+'==============================================================================
+Public Sub UpdateSupports()
+    Dim ws As Worksheet
+    Dim i As Long, rw As Long
+    Dim x() As Double, k() As Double, lim() As Double, R() As Double
+    Dim act() As Boolean, liftOff() As Boolean
+    Dim W As Double, xcg As Double
+    Dim ratio As Double, stat As String, clr As Long
+    Dim nRed As Long, nOrange As Long, stable As Boolean
+    Dim sumR As Double, sumM As Double, msg As String
+    Dim prevEvents As Boolean
+
+    If mBusy Then Exit Sub
+    On Error Resume Next
+    Set ws = ThisWorkbook.Worksheets(SHEET_NAME)
+    On Error GoTo 0
+    If ws Is Nothing Then Exit Sub
+
+    mBusy = True
+    prevEvents = Application.EnableEvents
+    Application.EnableEvents = False
+    On Error GoTo CleanUp
+
+    ReDim x(1 To N_SUP): ReDim k(1 To N_SUP): ReDim lim(1 To N_SUP)
+    ReDim R(1 To N_SUP): ReDim act(1 To N_SUP): ReDim liftOff(1 To N_SUP)
+
+    W = NumVal(ws.Range(CELL_W).Value)
+    xcg = NumVal(ws.Range(CELL_XCG).Value)
+
+    For i = 1 To N_SUP
+        rw = FIRST_ROW + i - 1
+        x(i) = NumVal(ws.Range(COL_X & rw).Value)
+        k(i) = NumVal(ws.Range(COL_K & rw).Value)
+        If IsEmpty(ws.Range(COL_K & rw).Value) Then k(i) = 1#
+        act(i) = (NumVal(ws.Range(COL_ACT & rw).Value) <> 0) And (k(i) > 0)
+        lim(i) = NumVal(ws.Range(COL_LIM & rw).Value)
+    Next i
+
+    ' ---- Yukler ----
+    If VBA_WRITES_LOADS Then
+        stable = SolveReactions(x, k, act, W, xcg, R, liftOff)
+        For i = 1 To N_SUP
+            ws.Range(COL_LOAD & (FIRST_ROW + i - 1)).Value = R(i)
+        Next i
+    Else
+        For i = 1 To N_SUP
+            R(i) = NumVal(ws.Range(COL_LOAD & (FIRST_ROW + i - 1)).Value)
+        Next i
+        stable = CgInsideSupports(x, act, xcg)
+    End If
+
+    ' ---- Degerlendirme ve boyama ----
+    For i = 1 To N_SUP
+        rw = FIRST_ROW + i - 1
+        sumR = sumR + R(i)
+        sumM = sumM + R(i) * x(i)
+
+        If lim(i) > 0 Then ratio = R(i) / lim(i) Else ratio = 0
+
+        If Not act(i) Then
+            stat = "PASIF": clr = CLR_GRAY
+        ElseIf liftOff(i) Then
+            stat = "KALKMA (YUK=0)": clr = CLR_RED: nRed = nRed + 1
+        ElseIf R(i) < -0.000001 Then
+            stat = "CEKME / KALKMA": clr = CLR_RED: nRed = nRed + 1
+        ElseIf lim(i) <= 0 Then
+            stat = "LIMIT YOK": clr = CLR_GRAY
+        ElseIf ratio > MAX_RATIO Then
+            stat = "RISKLI": clr = CLR_RED: nRed = nRed + 1
+        ElseIf ratio > WARN_RATIO Then
+            stat = "LIMITE YAKIN": clr = CLR_ORANGE: nOrange = nOrange + 1
+        Else
+            stat = "GUVENLI": clr = CLR_GREEN
+        End If
+
+        If WRITE_RATIO Then ws.Range(COL_RATIO & rw).Value = ratio
+        ws.Range(COL_STAT & rw).Value = stat
+        If COLOR_CELLS Then
+            ws.Range(COL_STAT & rw).Interior.Color = clr
+            ws.Range(COL_STAT & rw).Font.Color = vbWhite
+            ws.Range(COL_STAT & rw).Font.Bold = True
+        End If
+
+        PaintShape ws, CStr(ws.Range(COL_NAME & rw).Value), clr, R(i), ratio
+    Next i
+
+    ' ---- Genel mesaj ----
+    If Len(CELL_MSG) > 0 Then
+        If Not stable Then
+            msg = "DEVRILME RISKI: CG aktif mesnetlerin disinda! "
+        ElseIf nRed > 0 Then
+            msg = "RISKLI: " & nRed & " mesnet kirmizi. "
+        ElseIf nOrange > 0 Then
+            msg = "DIKKAT: " & nOrange & " mesnet limite yakin. "
+        Else
+            msg = "TUM MESNETLER GUVENLI. "
+        End If
+        msg = msg & "| SumR = " & Format(sumR, "0.00") & " (W = " & Format(W, "0.00") & ")"
+        If Abs(sumR) > 0.000001 Then msg = msg & " | x_R = " & Format(sumM / sumR, "0.000") & _
+                                           " (x_cg = " & Format(xcg, "0.000") & ")"
+        ws.Range(CELL_MSG).Value = msg
+        If Not stable Or nRed > 0 Then
+            ws.Range(CELL_MSG).Interior.Color = CLR_RED
+        ElseIf nOrange > 0 Then
+            ws.Range(CELL_MSG).Interior.Color = CLR_ORANGE
+        Else
+            ws.Range(CELL_MSG).Interior.Color = CLR_GREEN
+        End If
+        ws.Range(CELL_MSG).Font.Color = vbWhite
+        ws.Range(CELL_MSG).Font.Bold = True
+    End If
+
+CleanUp:
+    Application.EnableEvents = prevEvents
+    mBusy = False
+End Sub
+
+'==============================================================================
+'  UDF: hucrede kullanmak icin (lift-off dahil)
+'  =SupportLoad(sira_no; x_araligi; k_araligi; aktif_araligi; W; x_cg)
+'==============================================================================
+Public Function SupportLoad(ByVal idx As Long, xRng As Range, kRng As Range, _
+                            actRng As Range, ByVal W As Double, ByVal xcg As Double) As Variant
+    Dim n As Long, i As Long
+    Dim x() As Double, k() As Double, R() As Double
+    Dim act() As Boolean, liftOff() As Boolean
+
+    n = xRng.Cells.Count
+    If kRng.Cells.Count <> n Or actRng.Cells.Count <> n Or idx < 1 Or idx > n Then
+        SupportLoad = CVErr(xlErrRef): Exit Function
+    End If
+
+    ReDim x(1 To n): ReDim k(1 To n): ReDim R(1 To n)
+    ReDim act(1 To n): ReDim liftOff(1 To n)
+    For i = 1 To n
+        x(i) = NumVal(xRng.Cells(i).Value)
+        If IsEmpty(kRng.Cells(i).Value) Then k(i) = 1# Else k(i) = NumVal(kRng.Cells(i).Value)
+        act(i) = (NumVal(actRng.Cells(i).Value) <> 0) And (k(i) > 0)
+    Next i
+
+    If Not SolveReactions(x, k, act, W, xcg, R, liftOff) Then
+        SupportLoad = CVErr(xlErrNum)      ' #SAYI! -> dengesiz / devrilme
+    Else
+        SupportLoad = R(idx)
+    End If
+End Function
+
+'==============================================================================
+'  COZUCU: elastik mesnetli rijit govde + kalkma iterasyonu
+'  Donus: True = denge saglandi, False = dengesiz (devrilme)
+'==============================================================================
+Private Function SolveReactions(x() As Double, k() As Double, act() As Boolean, _
+                                ByVal W As Double, ByVal xcg As Double, _
+                                R() As Double, liftOff() As Boolean) As Boolean
+    Dim n As Long, i As Long, it As Long, worst As Long, cnt As Long
+    Dim useIt() As Boolean
+    Dim KK As Double, xk As Double, Ik As Double, minR As Double
+
+    n = UBound(x)
+    ReDim useIt(1 To n)
+    For i = 1 To n
+        useIt(i) = act(i)
+        liftOff(i) = False
+        R(i) = 0
+    Next i
+
+    For it = 1 To n
+        KK = 0: xk = 0: Ik = 0: cnt = 0
+        For i = 1 To n
+            If useIt(i) Then KK = KK + k(i): xk = xk + k(i) * x(i): cnt = cnt + 1
+        Next i
+        If cnt = 0 Or KK <= 0 Then SolveReactions = False: Exit Function
+        xk = xk / KK
+        For i = 1 To n
+            If useIt(i) Then Ik = Ik + k(i) * (x(i) - xk) ^ 2
+        Next i
+
+        If Ik < 0.000000000001 Then
+            ' Tum aktif mesnetler ayni noktada -> moment tasinamaz
+            For i = 1 To n
+                If useIt(i) Then R(i) = W * k(i) / KK Else R(i) = 0
+            Next i
+            SolveReactions = (Abs(xcg - xk) < 0.000001)
+            Exit Function
+        End If
+
+        minR = 0: worst = 0
+        For i = 1 To n
+            If useIt(i) Then
+                R(i) = k(i) * (W / KK + W * (xcg - xk) * (x(i) - xk) / Ik)
+                If R(i) < minR - 0.000000001 Then minR = R(i): worst = i
+            Else
+                R(i) = 0
+            End If
+        Next i
+
+        If worst = 0 Then SolveReactions = True: Exit Function
+        ' En cok cekme alan mesnet kalkar, yeniden coz
+        useIt(worst) = False
+        liftOff(worst) = True
+    Next it
+    SolveReactions = False
+End Function
+
+Private Function CgInsideSupports(x() As Double, act() As Boolean, ByVal xcg As Double) As Boolean
+    Dim i As Long, xmin As Double, xmax As Double, found As Boolean
+    For i = 1 To UBound(x)
+        If act(i) Then
+            If Not found Then
+                xmin = x(i): xmax = x(i): found = True
+            Else
+                If x(i) < xmin Then xmin = x(i)
+                If x(i) > xmax Then xmax = x(i)
+            End If
+        End If
+    Next i
+    CgInsideSupports = found And (xcg >= xmin - 0.000001) And (xcg <= xmax + 0.000001)
+End Function
+
+'==============================================================================
+'  SEKIL BOYAMA
+'==============================================================================
+Private Sub PaintShape(ws As Worksheet, ByVal nm As String, ByVal clr As Long, _
+                       ByVal rLoad As Double, ByVal ratio As Double)
+    Dim shp As Shape
+    If Len(Trim$(nm)) = 0 Then Exit Sub
+    Set shp = FindShape(ws, Trim$(nm))
+    If shp Is Nothing Then Exit Sub
+
+    On Error Resume Next
+    shp.Fill.Visible = msoTrue
+    shp.Fill.Solid
+    shp.Fill.ForeColor.RGB = clr
+    shp.Fill.Transparency = 0
+    shp.Line.ForeColor.RGB = RGB(0, 0, 0)
+    If SHOW_LABEL Then
+        shp.TextFrame2.TextRange.Text = nm & vbLf & Format(rLoad, "0.0") & vbLf & Format(ratio, "0%")
+        shp.TextFrame2.TextRange.Font.Fill.ForeColor.RGB = RGB(255, 255, 255)
+        shp.TextFrame2.TextRange.Font.Bold = msoTrue
+    End If
+    On Error GoTo 0
+End Sub
+
+Private Function FindShape(ws As Worksheet, ByVal nm As String) As Shape
+    Dim s As Shape, g As Shape
+    On Error Resume Next
+    Set FindShape = ws.Shapes(nm)
+    On Error GoTo 0
+    If Not FindShape Is Nothing Then Exit Function
+
+    For Each s In ws.Shapes                     ' gruplarin icine de bak
+        If s.Type = msoGroup Then
+            For Each g In s.GroupItems
+                If StrComp(g.Name, nm, vbTextCompare) = 0 Then
+                    Set FindShape = g: Exit Function
+                End If
+            Next g
+        End If
+    Next s
+End Function
+
+Private Function NumVal(ByVal v As Variant) As Double
+    If IsError(v) Then
+        NumVal = 0
+    ElseIf IsNumeric(v) Then
+        NumVal = CDbl(v)
+    Else
+        NumVal = 0
+    End If
+End Function
+
+'##############################################################################
+'############################  ThisWorkbook  ##################################
+'##############  (VBA editorunde ThisWorkbook'a yapistir)  ####################
+'##############################################################################
+Option Explicit
+
+Private Sub Workbook_Open()
+    UpdateSupports
+End Sub
+
+' W / CG formulleri yeniden hesaplandiginda (baska sayfada olsalar bile)
+Private Sub Workbook_SheetCalculate(ByVal Sh As Object)
+    UpdateSupports
+End Sub
+
+' Elle sabit deger girildiginde (Aktif, Limit, x vb.)
+Private Sub Workbook_SheetChange(ByVal Sh As Object, ByVal Target As Range)
+    UpdateSupports
+End Sub
