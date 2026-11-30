@@ -1,0 +1,44 @@
+RIJITLIKLI (STATIKCE BELIRSIZ) YUK DAGILIMI - HUCRE FORMULLERI
+==============================================================
+Hucre duzeni:
+  C30       : CG konumu (x_cg)
+  D30       : Ucak agirligi (W)
+  D33:D41   : Support1..Support9 mesafeleri
+  E33:E41   : Kapasiteler
+  F33:F41   : Yukler            <- FORMUL
+  H33:H41   : Stiffness (k)     <- sen giriyorsun
+  I33       : x_k (rijitlik merkezi) <- FORMUL
+  I34       : I_k                    <- FORMUL
+
+Ornek stiffness (H33:H41):
+  H33 Support1 cradle        0.1
+  H34 Support2 yardimci jack 0.3
+  H35 Support3 cradle        0.1
+  H36 Support4 cradle        0.1
+  H37 Support5 cradle        0.1
+  H38 Support6 cradle        0.1
+  H39 Support7 cradle        0.1
+  H40 Support8 ana jack      1
+  H41 Support9 ana jack      1
+
+--------------------------------------------------------------
+I33:
+=SUMPRODUCT($H$33:$H$41,$D$33:$D$41)/SUM($H$33:$H$41)
+
+I34:
+=SUMPRODUCT($H$33:$H$41,($D$33:$D$41-$I$33)^2)
+
+F33 (F41'e kadar asagi cek):
+=H33*($D$30/SUM($H$33:$H$41)+$D$30*($C$30-$I$33)*(D33-$I$33)/$I$34)
+--------------------------------------------------------------
+
+KONTROL (bos hucrelere):
+=SUM(F33:F41)                        -> D30'a esit olmali
+=SUMPRODUCT(F33:F41,D33:D41)/D30     -> C30'a esit olmali
+
+Formul ayiricin ";" ise virgulleri ";" yap.
+
+Eksi yuk cikan destek: o destegin H hucresine 0 yaz, yeniden dagilir.
+Hala eksi cikiyorsa CG desteklerin disinda -> devrilme riski.
+
+Renk kodu (sayfa kodu) degismedi, aynen calisir.
