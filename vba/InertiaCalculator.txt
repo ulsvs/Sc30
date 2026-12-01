@@ -70,11 +70,15 @@ Public Sub InertiaSablonOlustur()
         .Range(.Cells(1, 6), .Cells(1, 14)).Interior.Color = RGB(221, 235, 247)  ' hesap
         .Columns("A").ColumnWidth = 22
         .Columns("B:N").ColumnWidth = 13
-        .Activate
-        .Range("A2").Select
-        ActiveWindow.FreezePanes = False
-        ActiveWindow.FreezePanes = True
     End With
+
+    ' Görsel ayarlar: hata verirse atla (gizli kitap, korumalı sayfa vb.)
+    On Error Resume Next
+    ws.Activate
+    ws.Range("A2").Select
+    ActiveWindow.FreezePanes = False
+    ActiveWindow.FreezePanes = True
+    On Error GoTo 0
 
     MsgBox "Şablon hazır. A:E sütunlarına Component, Mass, CGx, CGy, CGz girip " & _
            "'InertiaHesapla' makrosunu çalıştırın.", vbInformation
@@ -86,7 +90,7 @@ End Sub
 Public Sub InertiaHesapla()
     Dim ws As Worksheet
     On Error Resume Next
-    Set ws = ThisWorkbook.Worksheets(SHEET_NAME)
+    Set ws = ActiveWorkbook.Worksheets(SHEET_NAME)
     On Error GoTo 0
     If ws Is Nothing Then Set ws = ActiveSheet
 
@@ -116,7 +120,6 @@ Public Sub InertiaHesapla()
                     And IsNumeric(ws.Cells(r, C_Y).Value) And IsNumeric(ws.Cells(r, C_Z).Value)) Then
                 Application.ScreenUpdating = True
                 MsgBox "Satır " & r & ": Mass/CGx/CGy/CGz sayısal olmalı.", vbCritical
-                ws.Cells(r, C_MASS).Select
                 Exit Sub
             End If
 
@@ -246,10 +249,10 @@ End Sub
 '===============================================================================
 Private Function GetOrCreateSheet(ByVal nm As String) As Worksheet
     On Error Resume Next
-    Set GetOrCreateSheet = ThisWorkbook.Worksheets(nm)
+    Set GetOrCreateSheet = ActiveWorkbook.Worksheets(nm)
     On Error GoTo 0
     If GetOrCreateSheet Is Nothing Then
-        Set GetOrCreateSheet = ThisWorkbook.Worksheets.Add(After:=ThisWorkbook.Worksheets(ThisWorkbook.Worksheets.Count))
+        Set GetOrCreateSheet = ActiveWorkbook.Worksheets.Add(After:=ActiveWorkbook.Worksheets(ActiveWorkbook.Worksheets.Count))
         GetOrCreateSheet.Name = nm
     End If
 End Function
