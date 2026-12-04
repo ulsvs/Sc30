@@ -1,0 +1,9 @@
+{
+  "_comment": "SYNTHETIC example. Keys = DMM column names, values = headers written by YOUR site macro. inertia_convention/reference MUST be verified with procedure P-3 (docs/03) before use.",
+  "columns": {"item_id": "PartNumber", "revision": "Rev", "mass": "Mass",
+              "cg_x": "CoG_X", "cg_y": "CoG_Y", "cg_z": "CoG_Z",
+              "ixx": "Ixx", "iyy": "Iyy", "izz": "Izz", "ixy": "Ixy", "ixz": "Ixz", "iyz": "Iyz"},
+  "mass_unit": "kg", "length_unit": "mm", "inertia_unit": "kg*mm^2",
+  "inertia_convention": "UNVERIFIED-set-to-tensor-or-product",
+  "inertia_reference": "centroid", "source": "cad", "delimiter": ","
+}

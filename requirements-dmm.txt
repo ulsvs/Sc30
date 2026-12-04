@@ -1,0 +1,6 @@
+# Digital Mass Model - pinned versions used for the recorded test run
+numpy==2.5.3
+openpyxl==3.1.5
+matplotlib==3.11.2
+PySide6==6.12.1
+pytest==9.1.1

@@ -1,0 +1,6 @@
+[
+  {"id": "OV-001", "occurrence_uid": "OUT/UNKNOWNPUMP", "kind": "atomic", "mass": 850.0,
+   "cg": [30.0, 2.0, 1.25], "inertia": null, "frame": "ship", "source": "approved",
+   "reason": "Vendor datasheet weight (SYNTHETIC example); inertia unknown -> reported as mass without inertia",
+   "approved_by": "weight engineer (example)"}
+]

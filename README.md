@@ -1,3 +1,18 @@
+# Digital Mass Model (DMM) – ship mass properties management
+
+This repository also contains **DMM** (`dmm/`), an offline desktop/CLI application for mass,
+CG, full inertia tensor, weight breakdowns and exact section distributions of a ship
+product structure of any depth. Start with:
+
+* `docs/06_user_manual.md` (usage), `docs/08_installation_offline.md` (offline install)
+* `docs/11_status.md` (what is tested, what needs industrial access)
+* `python -m dmm synth demo && python -m dmm import demo.db --bom demo/ship_bom.csv ...` (see `examples/README.md`)
+* `python -m dmm gui`
+
+All bundled data are synthetic. The original Teamcenter revision comparison tool is described below.
+
+---
+
 # Teamcenter Revizyon Karşılaştırma (ağırlık · konum · isimlendirme)
 
 Eski bir revizyon numarasını girersiniz; araç Teamcenter'dan o revizyonun ve

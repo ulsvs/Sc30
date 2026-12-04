@@ -1,0 +1,141 @@
+[
+ {
+  "id": "ALW-PAINT-DECK",
+  "name": "Main deck paint",
+  "category": "paint",
+  "method": "area",
+  "params": {
+   "area": 1536.0,
+   "dft": 0.00025,
+   "density": 1400.0
+  },
+  "distribution": "surfaces",
+  "dist_params": {
+   "polygons": [
+    [
+     [
+      0,
+      -8.0,
+      10.006
+     ],
+     [
+      96.0,
+      -8.0,
+      10.006
+     ],
+     [
+      96.0,
+      8.0,
+      10.006
+     ],
+     [
+      0,
+      8.0,
+      10.006
+     ]
+    ]
+   ]
+  },
+  "mass_lower": null,
+  "mass_upper": null
+ },
+ {
+  "id": "ALW-HARNESS-MAIN",
+  "name": "Main cable route",
+  "category": "harness",
+  "method": "linear",
+  "params": {
+   "length": 62.0,
+   "linear_density": 9.5
+  },
+  "distribution": "path",
+  "dist_params": {
+   "path": [
+    [
+     10,
+     5,
+     8
+    ],
+    [
+     60,
+     5,
+     8
+    ],
+    [
+     60,
+     2,
+     8
+    ],
+    [
+     70,
+     2,
+     8
+    ],
+    [
+     70,
+     2,
+     9
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ALW-FASTENERS",
+  "name": "Fasteners 0.8 % of counted mass",
+  "category": "fasteners",
+  "method": "percent",
+  "params": {
+   "percent": 0.8
+  },
+  "distribution": "none",
+  "mass_lower": null,
+  "mass_upper": null
+ },
+ {
+  "id": "ALW-PUMP",
+  "name": "Spare pump estimate (until supplier data)",
+  "category": "equipment",
+  "method": "manual",
+  "params": {
+   "mass": 450.0
+  },
+  "distribution": "point",
+  "dist_params": {
+   "cg": [
+    30.0,
+    2.0,
+    1.4
+   ]
+  },
+  "supersede_items": [
+   "PUMP-5300"
+  ],
+  "mass_lower": 380.0,
+  "mass_upper": 520.0
+ },
+ {
+  "id": "ALW-WELD",
+  "name": "Weld metal (superseded when WELD-MODEL counted)",
+  "category": "weld",
+  "method": "manual",
+  "params": {
+   "mass": 1200.0
+  },
+  "distribution": "box",
+  "dist_params": {
+   "lo": [
+    0,
+    -8.0,
+    0
+   ],
+   "hi": [
+    96.0,
+    8.0,
+    10.0
+   ]
+  },
+  "supersede_items": [
+   "WELD-MODEL-9000"
+  ]
+ }
+]

@@ -1,0 +1,210 @@
+occurrence_id,parent_occurrence_id,item_id,revision,name,node_type,quantity,transform,length_unit,install_status,system
+SHIP,,SHIP-0001,A,SYNTHETIC SHIP,assembly,1,,mm,installed,
+HULL,SHIP,HULL-1000,A,HULL STRUCTURE,assembly,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull
+HULL/MAINDECK,HULL,MAINDECK-1001,B,MAIN DECK (continuous),part,1,1 0 0 0 0 1 0 0 0 0 1 10000 0 0 0 1,mm,installed,hull deck
+HULL/B01,HULL,BLOCK-01,A,BLOCK 1,assembly,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull
+HULL/B01/BOTTOM,HULL/B01,BOTTOM-1100,A,BOTTOM-1100,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B01/SIDE-P,HULL/B01,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 1 0 8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B01/SIDE-S,HULL/B01,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 -1 0 -8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B01/BHD,HULL/B01,BHD-1300,A,BHD-1300,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull bulkhead
+HULL/B01/L00,HULL/B01,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B01/L01,HULL/B01,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B01/L02,HULL/B01,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B01/L03,HULL/B01,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B01/L04,HULL/B01,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B01/L05,HULL/B01,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B01/L06,HULL/B01,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B01/L07,HULL/B01,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B01/L08,HULL/B01,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B01/L09,HULL/B01,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B01/FR00,HULL/B01,FRAME-1500,A,FRAME-1500,part,1,1 0 0 1200 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B01/FR01,HULL/B01,FRAME-1500,A,FRAME-1500,part,1,1 0 0 3600 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B01/FR02,HULL/B01,FRAME-1500,A,FRAME-1500,part,1,1 0 0 6000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B01/FR03,HULL/B01,FRAME-1500,A,FRAME-1500,part,1,1 0 0 8400 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B01/FR04,HULL/B01,FRAME-1500,A,FRAME-1500,part,1,1 0 0 10800 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B02,HULL,BLOCK-02,A,BLOCK 2,assembly,1,1 0 0 12000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull
+HULL/B02/BOTTOM,HULL/B02,BOTTOM-1100,A,BOTTOM-1100,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B02/SIDE-P,HULL/B02,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 1 0 8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B02/SIDE-S,HULL/B02,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 -1 0 -8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B02/BHD,HULL/B02,BHD-1300,A,BHD-1300,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull bulkhead
+HULL/B02/L00,HULL/B02,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B02/L01,HULL/B02,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B02/L02,HULL/B02,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B02/L03,HULL/B02,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B02/L04,HULL/B02,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B02/L05,HULL/B02,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B02/L06,HULL/B02,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B02/L07,HULL/B02,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B02/L08,HULL/B02,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B02/L09,HULL/B02,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B02/FR00,HULL/B02,FRAME-1500,A,FRAME-1500,part,1,1 0 0 1200 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B02/FR01,HULL/B02,FRAME-1500,A,FRAME-1500,part,1,1 0 0 3600 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B02/FR02,HULL/B02,FRAME-1500,A,FRAME-1500,part,1,1 0 0 6000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B02/FR03,HULL/B02,FRAME-1500,A,FRAME-1500,part,1,1 0 0 8400 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B02/FR04,HULL/B02,FRAME-1500,A,FRAME-1500,part,1,1 0 0 10800 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B03,HULL,BLOCK-03,A,BLOCK 3,assembly,1,1 0 0 24000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull
+HULL/B03/BOTTOM,HULL/B03,BOTTOM-1100,A,BOTTOM-1100,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B03/SIDE-P,HULL/B03,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 1 0 8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B03/SIDE-S,HULL/B03,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 -1 0 -8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B03/BHD,HULL/B03,BHD-1300,A,BHD-1300,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull bulkhead
+HULL/B03/L00,HULL/B03,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B03/L01,HULL/B03,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B03/L02,HULL/B03,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B03/L03,HULL/B03,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B03/L04,HULL/B03,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B03/L05,HULL/B03,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B03/L06,HULL/B03,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B03/L07,HULL/B03,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B03/L08,HULL/B03,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B03/L09,HULL/B03,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B03/FR00,HULL/B03,FRAME-1500,A,FRAME-1500,part,1,1 0 0 1200 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B03/FR01,HULL/B03,FRAME-1500,A,FRAME-1500,part,1,1 0 0 3600 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B03/FR02,HULL/B03,FRAME-1500,A,FRAME-1500,part,1,1 0 0 6000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B03/FR03,HULL/B03,FRAME-1500,A,FRAME-1500,part,1,1 0 0 8400 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B03/FR04,HULL/B03,FRAME-1500,A,FRAME-1500,part,1,1 0 0 10800 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B04,HULL,BLOCK-04,A,BLOCK 4,assembly,1,1 0 0 36000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull
+HULL/B04/BOTTOM,HULL/B04,BOTTOM-1100,A,BOTTOM-1100,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B04/SIDE-P,HULL/B04,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 1 0 8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B04/SIDE-S,HULL/B04,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 -1 0 -8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B04/BHD,HULL/B04,BHD-1300,A,BHD-1300,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull bulkhead
+HULL/B04/L00,HULL/B04,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B04/L01,HULL/B04,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B04/L02,HULL/B04,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B04/L03,HULL/B04,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B04/L04,HULL/B04,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B04/L05,HULL/B04,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B04/L06,HULL/B04,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B04/L07,HULL/B04,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B04/L08,HULL/B04,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B04/L09,HULL/B04,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B04/FR00,HULL/B04,FRAME-1500,A,FRAME-1500,part,1,1 0 0 1200 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B04/FR01,HULL/B04,FRAME-1500,A,FRAME-1500,part,1,1 0 0 3600 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B04/FR02,HULL/B04,FRAME-1500,A,FRAME-1500,part,1,1 0 0 6000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B04/FR03,HULL/B04,FRAME-1500,A,FRAME-1500,part,1,1 0 0 8400 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B04/FR04,HULL/B04,FRAME-1500,A,FRAME-1500,part,1,1 0 0 10800 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B05,HULL,BLOCK-05,A,BLOCK 5,assembly,1,1 0 0 48000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull
+HULL/B05/BOTTOM,HULL/B05,BOTTOM-1100,A,BOTTOM-1100,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B05/SIDE-P,HULL/B05,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 1 0 8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B05/SIDE-S,HULL/B05,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 -1 0 -8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B05/BHD,HULL/B05,BHD-1300,A,BHD-1300,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull bulkhead
+HULL/B05/L00,HULL/B05,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B05/L01,HULL/B05,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B05/L02,HULL/B05,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B05/L03,HULL/B05,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B05/L04,HULL/B05,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B05/L05,HULL/B05,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B05/L06,HULL/B05,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B05/L07,HULL/B05,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B05/L08,HULL/B05,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B05/L09,HULL/B05,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B05/FR00,HULL/B05,FRAME-1500,A,FRAME-1500,part,1,1 0 0 1200 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B05/FR01,HULL/B05,FRAME-1500,A,FRAME-1500,part,1,1 0 0 3600 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B05/FR02,HULL/B05,FRAME-1500,A,FRAME-1500,part,1,1 0 0 6000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B05/FR03,HULL/B05,FRAME-1500,A,FRAME-1500,part,1,1 0 0 8400 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B05/FR04,HULL/B05,FRAME-1500,A,FRAME-1500,part,1,1 0 0 10800 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B06,HULL,BLOCK-06,A,BLOCK 6,assembly,1,1 0 0 60000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull
+HULL/B06/BOTTOM,HULL/B06,BOTTOM-1100,A,BOTTOM-1100,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B06/SIDE-P,HULL/B06,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 1 0 8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B06/SIDE-S,HULL/B06,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 -1 0 -8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B06/BHD,HULL/B06,BHD-1300,A,BHD-1300,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull bulkhead
+HULL/B06/L00,HULL/B06,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B06/L01,HULL/B06,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B06/L02,HULL/B06,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B06/L03,HULL/B06,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B06/L04,HULL/B06,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B06/L05,HULL/B06,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B06/L06,HULL/B06,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B06/L07,HULL/B06,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B06/L08,HULL/B06,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B06/L09,HULL/B06,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B06/FR00,HULL/B06,FRAME-1500,A,FRAME-1500,part,1,1 0 0 1200 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B06/FR01,HULL/B06,FRAME-1500,A,FRAME-1500,part,1,1 0 0 3600 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B06/FR02,HULL/B06,FRAME-1500,A,FRAME-1500,part,1,1 0 0 6000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B06/FR03,HULL/B06,FRAME-1500,A,FRAME-1500,part,1,1 0 0 8400 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B06/FR04,HULL/B06,FRAME-1500,A,FRAME-1500,part,1,1 0 0 10800 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B07,HULL,BLOCK-07,A,BLOCK 7,assembly,1,1 0 0 72000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull
+HULL/B07/BOTTOM,HULL/B07,BOTTOM-1100,A,BOTTOM-1100,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B07/SIDE-P,HULL/B07,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 1 0 8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B07/SIDE-S,HULL/B07,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 -1 0 -8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B07/BHD,HULL/B07,BHD-1300,A,BHD-1300,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull bulkhead
+HULL/B07/L00,HULL/B07,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B07/L01,HULL/B07,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B07/L02,HULL/B07,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B07/L03,HULL/B07,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B07/L04,HULL/B07,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B07/L05,HULL/B07,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B07/L06,HULL/B07,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B07/L07,HULL/B07,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B07/L08,HULL/B07,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B07/L09,HULL/B07,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B07/FR00,HULL/B07,FRAME-1500,A,FRAME-1500,part,1,1 0 0 1200 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B07/FR01,HULL/B07,FRAME-1500,A,FRAME-1500,part,1,1 0 0 3600 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B07/FR02,HULL/B07,FRAME-1500,A,FRAME-1500,part,1,1 0 0 6000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B07/FR03,HULL/B07,FRAME-1500,A,FRAME-1500,part,1,1 0 0 8400 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B07/FR04,HULL/B07,FRAME-1500,A,FRAME-1500,part,1,1 0 0 10800 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B08,HULL,BLOCK-08,A,BLOCK 8,assembly,1,1 0 0 84000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull
+HULL/B08/BOTTOM,HULL/B08,BOTTOM-1100,A,BOTTOM-1100,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B08/SIDE-P,HULL/B08,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 1 0 8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B08/SIDE-S,HULL/B08,SIDE-1200,A,SIDE-1200,part,1,1 0 0 0 0 -1 0 -8000 0 0 1 0 0 0 0 1,mm,installed,hull shell
+HULL/B08/BHD,HULL/B08,BHD-1300,A,BHD-1300,part,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull bulkhead
+HULL/B08/L00,HULL/B08,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B08/L01,HULL/B08,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B08/L02,HULL/B08,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B08/L03,HULL/B08,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B08/L04,HULL/B08,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 -800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B08/L05,HULL/B08,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 800 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B08/L06,HULL/B08,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 2400 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B08/L07,HULL/B08,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 4000 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B08/L08,HULL/B08,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 5600 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B08/L09,HULL/B08,LONG-1400,A,LONG-1400,part,1,1 0 0 0 0 1 0 7200 0 0 1 300 0 0 0 1,mm,installed,hull structure
+HULL/B08/FR00,HULL/B08,FRAME-1500,A,FRAME-1500,part,1,1 0 0 1200 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B08/FR01,HULL/B08,FRAME-1500,A,FRAME-1500,part,1,1 0 0 3600 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B08/FR02,HULL/B08,FRAME-1500,A,FRAME-1500,part,1,1 0 0 6000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B08/FR03,HULL/B08,FRAME-1500,A,FRAME-1500,part,1,1 0 0 8400 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/B08/FR04,HULL/B08,FRAME-1500,A,FRAME-1500,part,1,1 0 0 10800 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull structure
+HULL/BHD-AFT,HULL,BHD-1300,A,BHD-1300,part,1,1 0 0 96000 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,hull bulkhead
+MACH,SHIP,MACH-2000,A,MACHINERY,assembly,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,propulsion
+MACH/ENGINE,MACH,ENGINE-2001,C,MAIN ENGINE,part,1,1 0 0 18000 0 1 0 0 0 0 1 1000 0 0 0 1,mm,installed,propulsion
+MACH/GEN1,MACH,GEN-2100,A,GEN-2100,part,1,1 0 0 26000 0 1 0 3000 0 0 1 1000 0 0 0 1,mm,installed,electric generator
+MACH/GEN2,MACH,GEN-2100,A,GEN-2100,part,1,-1 -1.2246468e-16 0 26000 1.2246468e-16 -1 0 -3000 0 0 1 1000 0 0 0 1,mm,installed,electric generator
+MACH/SHAFT,MACH,SHAFT-2200,A,SHAFT-2200,part,1,1 0 0 1000 0 1 0 0 0 0 1 1600 0 0 0 1,mm,installed,propulsion shaft
+MACH/PROP,MACH,PROP-2300,A,PROP-2300,part,1,1 0 0 500 0 1 0 0 0 0 1 1600 0 0 0 1,mm,installed,propulsion
+PIPE,SHIP,PIPE-3000,A,PIPING,assembly,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,piping
+PIPE/MAIN0,PIPE,PIPE-3100,A,PIPE-3100,part,1,1 0 0 20000 0 1 0 4000 0 0 1 2000 0 0 0 1,mm,installed,piping fuel
+PIPE/MAIN1,PIPE,PIPE-3100,A,PIPE-3100,part,1,1 0 0 20000 0 1 0 -4000 0 0 1 2000 0 0 0 1,mm,installed,piping fuel
+PIPE/VENT,PIPE,PIPE-3200,A,PIPE-3200,part,1,1 0 0 46000 0 1 0 6000 0 0 1 2000 0 0 0 1,mm,installed,piping vent
+TANKS,SHIP,TANKS-4000,A,TANK CONTENTS,assembly,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,fluid
+TANKS/FO1,TANKS,FO-CONTENT,A,FUEL OIL TANK 1 (60%),part,1,1 0 0 40000 0 1 0 0 0 0 1 600 0 0 0 1,mm,installed,fluid fuel
+OUT,SHIP,OUT-5000,A,OUTFITTING,assembly,1,1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/CRANE,OUT,CRANE-5100,B,DECK CRANE (no inertia),part,1,1 0 0 70000 0 1 0 4000 0 0 1 10000 0 0 0 1,mm,installed,outfit
+OUT/LADDERS,OUT,LADDER-5200,A,"LADDERS (qty, no placements)",part,6,,mm,installed,outfit
+OUT/UNKNOWNPUMP,OUT,PUMP-5300,A,SPARE PUMP (no mass data),part,1,1 0 0 30000 0 1 0 2000 0 0 1 1000 0 0 0 1,mm,installed,auxiliary
+OUT/TEMPFIX,OUT,LADDER-5200,A,TEMP. ACCESS LADDER,part,1,1 0 0 50000 0 1 0 0 0 0 1 10000 0 0 0 1,mm,temporary,outfit
+OUT/NOTINST,OUT,LADDER-5200,A,LADDER installed after launch,part,1,1 0 0 52000 0 1 0 0 0 0 1 10000 0 0 0 1,mm,not_installed,outfit
+OUT/REF,OUT,LADDER-5200,A,reference envelope,reference,1,1 0 0 53000 0 1 0 0 0 0 1 10000 0 0 0 1,mm,installed,outfit
+OUT/D00,OUT,DEEP-00,A,NESTED ASSY L0,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01,OUT/D00,DEEP-01,A,NESTED ASSY L1,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02,OUT/D00/D01,DEEP-02,A,NESTED ASSY L2,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03,OUT/D00/D01/D02,DEEP-03,A,NESTED ASSY L3,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04,OUT/D00/D01/D02/D03,DEEP-04,A,NESTED ASSY L4,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05,OUT/D00/D01/D02/D03/D04,DEEP-05,A,NESTED ASSY L5,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06,OUT/D00/D01/D02/D03/D04/D05,DEEP-06,A,NESTED ASSY L6,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07,OUT/D00/D01/D02/D03/D04/D05/D06,DEEP-07,A,NESTED ASSY L7,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08,OUT/D00/D01/D02/D03/D04/D05/D06/D07,DEEP-08,A,NESTED ASSY L8,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08,DEEP-09,A,NESTED ASSY L9,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09,DEEP-10,A,NESTED ASSY L10,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10,DEEP-11,A,NESTED ASSY L11,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11,DEEP-12,A,NESTED ASSY L12,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12,DEEP-13,A,NESTED ASSY L13,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13,DEEP-14,A,NESTED ASSY L14,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14,DEEP-15,A,NESTED ASSY L15,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15,DEEP-16,A,NESTED ASSY L16,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16,DEEP-17,A,NESTED ASSY L17,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17,DEEP-18,A,NESTED ASSY L18,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18/D19,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18,DEEP-19,A,NESTED ASSY L19,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18/D19/D20,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18/D19,DEEP-20,A,NESTED ASSY L20,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18/D19/D20/D21,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18/D19/D20,DEEP-21,A,NESTED ASSY L21,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18/D19/D20/D21/D22,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18/D19/D20/D21,DEEP-22,A,NESTED ASSY L22,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18/D19/D20/D21/D22/D23,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18/D19/D20/D21/D22,DEEP-23,A,NESTED ASSY L23,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18/D19/D20/D21/D22/D23/D24,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18/D19/D20/D21/D22/D23,DEEP-24,A,NESTED ASSY L24,assembly,1,1 0 0 100 0 1 0 0 0 0 1 0 0 0 0 1,mm,installed,outfit
+OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18/D19/D20/D21/D22/D23/D24/PLATE,OUT/D00/D01/D02/D03/D04/D05/D06/D07/D08/D09/D10/D11/D12/D13/D14/D15/D16/D17/D18/D19/D20/D21/D22/D23/D24,NAMEPLATE-5900,A,NAMEPLATE (deepest level),part,1,1 0 0 60000 0 1 0 0 0 0 1 8000 0 0 0 1,mm,installed,outfit
